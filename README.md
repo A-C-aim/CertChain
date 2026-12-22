@@ -1,6 +1,23 @@
 # CertiChain
 
 A blockchain-based academic certificate standardization and verification system. CertiChain lets an authorized demo issuer create consistent PDF credentials, register their exact SHA-256 fingerprints on an Ethereum smart contract and verify uploaded documents against those records.
+## 📸 Project Showcase
+
+### Homepage
+
+![Homepage](Screenshots/HomePage.png)
+
+### Issuer Dashboard
+
+![Issuer Dashboard](Screenshots/IsuuerDashboard.png)
+
+### Certificate Generation
+
+![Certificate Generation](Screenshots/Cert%20Genration.png)
+
+### Certificate Verification
+
+![Verification](Screenshots/Verification.png)
 
 ## Quick start (Windows, macOS or Linux)
 

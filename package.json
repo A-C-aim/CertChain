@@ -1,0 +1,22 @@
+{
+  "name": "certichain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic certificate issuance and blockchain-backed verification prototype",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/integration.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ethers": "6.15.0",
+    "express": "5.1.0",
+    "ganache": "7.9.2",
+    "multer": "2.0.2",
+    "pdfkit": "0.17.2",
+    "qrcode": "1.5.4",
+    "solc": "0.8.30"
+  }
+}

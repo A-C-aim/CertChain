@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CertiChain | Academic credentials</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <!-- Top navigation: the verifier is available without signing in. -->
+    <header>
+      <a class="brand" href="/"
+        ><span class="mark" aria-hidden="true"><span></span><span></span></span>
+        CertiChain</a
+      >
+      <nav>
+        <button class="nav active" data-view="verify">Verify certificate</button
+        ><button class="nav" data-view="issue">Issuer dashboard</button>
+      </nav>
+      <span class="network"><i></i> Local Ethereum</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">ACADEMIC CREDENTIALS</p>
+          <h1>Academic achievements.<br /><span>Verifiable records.</span></h1>
+          <p>
+            Issue standardized certificates and confirm their integrity against an Ethereum
+            smart contract.
+          </p>
+        </div>
+        <div class="hero-side">
+          <span class="ledger-icon" aria-hidden="true"><span></span></span
+          ><strong>Certificate registry</strong
+          ><small id="chain-status">Connecting to network…</small
+          ><code id="network-address"></code>
+        </div>
+      </section>
+      <!-- Public lookup and full PDF verification. -->
+      <section id="verify-view" class="workspace">
+        <div class="panel">
+          <h2>Verify a certificate</h2>
+          <p class="muted">
+            Enter the certificate ID or scan its QR code. Upload the original PDF for full
+            integrity verification.
+          </p>
+          <form id="verify-form">
+            <label for="verify-id">Certificate ID</label
+            ><input id="verify-id" name="id" required placeholder="e.g. 128f60b6-…" /><label
+              for="verify-pdf"
+              >Original certificate PDF</label
+            ><input id="verify-pdf" name="pdf" type="file" accept="application/pdf,.pdf" />
+            <div class="actions">
+              <button type="submit" class="primary">Verify PDF</button
+              ><button type="button" class="secondary" id="lookup">Look up ID</button>
+            </div>
+          </form>
+          <div id="verify-message" role="status"></div>
+        </div>
+        <aside class="panel info">
+          <h3>How verification works</h3>
+          <ol class="steps">
+            <li>
+              <strong>Find the record</strong
+              ><span>Each certificate has a unique identifier and blockchain record.</span>
+            </li>
+            <li>
+              <strong>Compare fingerprints</strong
+              ><span
+                >SHA-256 checks whether uploaded PDF bytes match the registered
+                original.</span
+              >
+            </li>
+            <li>
+              <strong>Check status</strong
+              ><span
+                >A revoked certificate is no longer valid, even if its PDF matches.</span
+              >
+            </li>
+          </ol>
+          <p class="note">An ID or QR lookup alone does not establish PDF authenticity.</p>
+        </aside>
+      </section>
+      <!-- Issuer dashboard: hidden until the PIN has been accepted. -->
+      <section id="issue-view" hidden>
+        <div class="panel" id="login-panel">
+          <h2>Issuer access</h2>
+          <p class="muted">
+            Use the issuer PIN printed in the terminal when you started CertiChain.
+          </p>
+          <form id="login-form" class="login">
+            <input
+              type="password"
+              aria-label="Issuer PIN"
+              id="pin"
+              required
+              placeholder="Issuer PIN"
+              autocomplete="current-password"
+            /><button class="primary">Unlock dashboard</button>
+          </form>
+          <div id="login-message" role="status"></div>
+        </div>
+        <div id="dashboard" hidden>
+          <div class="section-head">
+            <div>
+              <h2>Issuer dashboard</h2>
+              <p class="muted">Manage credentials on the local registry.</p>
+            </div>
+            <button class="secondary" id="logout">Sign out</button>
+          </div>
+          <div class="stats">
+            <div><small>Issued certificates</small><strong id="count-all">0</strong></div>
+            <div><small>Active</small><strong id="count-active">0</strong></div>
+            <div><small>Revoked</small><strong id="count-revoked">0</strong></div>
+          </div>
+          <div class="panel">
+            <h2>Issue a new certificate</h2>
+            <form id="issue-form">
+              <div class="fields">
+                <label
+                  >Student full name<input
+                    name="name"
+                    required
+                    maxlength="70"
+                    placeholder="Aarav Sharma" /></label
+                ><label
+                  >Student ID / roll number<input
+                    name="studentId"
+                    required
+                    maxlength="40"
+                    placeholder="CSE-2024-001" /></label
+                ><label
+                  >Issuing organization<input
+                    name="institution"
+                    required
+                    maxlength="80"
+                    placeholder="Example Institute of Technology" /></label
+                ><label
+                  >Certificate category<select name="category" required>
+                    <option>Workshop</option>
+                    <option>Internship</option>
+                    <option>Competition</option>
+                    <option>Course</option>
+                    <option>Academic Achievement</option>
+                    <option>Seminar</option>
+                    <option>Other</option>
+                  </select></label
+                ><label
+                  >Achievement / course title<input
+                    name="title"
+                    required
+                    maxlength="100"
+                    placeholder="Introduction to Web Development" /></label
+                ><label>Achievement date<input name="date" type="date" required /></label>
+              </div>
+              <button class="primary">Generate & register certificate</button>
+            </form>
+            <div id="issue-message" role="status"></div>
+          </div>
+          <div class="panel records">
+            <h2>Certificate records</h2>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Recipient / achievement</th>
+                    <th>Certificate ID</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="records"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        CertiChain · Academic project prototype
+        <span>Private local blockchain • No real cryptocurrency required</span>
+      </footer>
+    </main>
+  </body>
+</html>
